@@ -1,0 +1,47 @@
+{
+  "reviewer": "independent",
+  "round": 2,
+  "htmlSha256": "a02a9a151e67c5c284d37704c2f4394cd48228127b0f55caa89fff73023775b0",
+  "modelSha256": "f61c503d7266cfdd1fcc0342c7fcc964f944593325994a3957538abc16622575",
+  "shotSha256s": {
+    "step0-light.png": "d77f6a32ec5c9b9c3c4a5ab563b9f21ed9e99a98f6ef07a81b18ae4029af4d12",
+    "step0-dark.png": "a8cbcba222058e9455f0844995a65cb98593c16f7b1e6427e38d4d48541f35e2",
+    "mid-focus.png": "f73b70abb9db1803e87594b7b28d8f01373e609591f26b72c2385b0753f941c8",
+    "final-step.png": "6f0a9679c620dbeed3933c5baefc95195ce4860ed9b874c59d7297e8b9093b71"
+  },
+  "sceneId": "srx-security-policies",
+  "conceptual": {
+    "status": "pass",
+    "summary": "Every factual claim held against Junos flow and policy behaviour: zone binding and zone-pair context, first-packet path order, top-down first match then global then default deny-all, session wings and fast path, full shadowing and insert-before. Telemetry agrees with narration on all 7 steps, the broad-preset challenge verifies, a full parameter sweep is NaN-free, and the embedded model matches model.mjs.",
+    "verifiedFacts": [
+      "Every transit logical interface belongs to exactly one security zone; policies live in a from-zone/to-zone context; global policies have no zone context.",
+      "First-packet path: screens, static NAT, destination NAT, route lookup, zone lookup (to-zone = egress interface zone), policy lookup, reverse static NAT, source NAT, ALG, session creation.",
+      "Policies match source, destination and application, are read top-down, first match wins; no match falls to global policies then default-policy deny-all; deny is silent, reject sends TCP RST or ICMP unreachable.",
+      "A permit installs a session with forward and reverse wings; session-matched packets in both directions take the fast path, skipping route, zone and policy lookups; denied flows install no session.",
+      "A policy fully covered by an earlier one is shadowed; show security shadow-policies lists it and insert security policies ... before reorders."
+    ],
+    "blockers": [],
+    "nits": [
+      "Variant persists across steps, so choosing Broad earlier pre-solves the step 7 challenge.",
+      "Step 7 says the host 'gets out' but the sim stops at POLICY; using stage SESSION would show it forwarded.",
+      "Fast path lights SESSION at the end of the strip although the session lookup happens on arrival (the eyebrow says so).",
+      "Return-wing arrow skips the strip; fast-path services still apply to return packets.",
+      "Static NAT folded into DST NAT, reverse static NAT into SRC NAT, ALG omitted (acceptable simplification).",
+      "Prompt wording 'lift above' vs a horizontal rail where left is first.",
+      "Rule tiles show raw prefixes rather than address-book names.",
+      "Verified challenge card grows over the FIRST-PACKET PATH eyebrow at 1440x900."
+    ]
+  },
+  "visual": {
+    "status": "pass",
+    "summary": "Engine C tactile switchboard reads clearly in light and dark, with no overlap between callouts, threads and labels, at most two callouts per step, and the single active thread landing on the matched rule.",
+    "blockers": [],
+    "nits": [
+      "Dimmed step 0 labels are very low contrast in light mode (intentional dimming).",
+      "Header controls wrap to two rows in dark mode.",
+      "Faint secondary thread runs close to the lit thread near the junction in mid-focus.",
+      "'first match wins' callout dot sits close to the tile border.",
+      "Final step top tiles are right-shifted once the zone-pair tiles are hidden."
+    ]
+  }
+}
